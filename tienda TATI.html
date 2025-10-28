@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tienda Tati </title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- AOS Animations -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/1995/1995592.png">
+
+  <style>
+    :root{
+      --brand-1: #00b894;
+      --brand-2: #00cec9;
+      --accent: #ffe66d;
+      --dark: #083d3d;
+    }
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#f7f9fa,#f3f6f6);
+      color:#123;
+    }
+    /* NAV */
+    .navbar {
+      background: linear-gradient(90deg,var(--brand-1),var(--brand-2));
+      box-shadow: 0 6px 18px rgba(2,48,45,0.12);
+    }
+    .navbar-brand { font-weight:800; color:#fff !important; letter-spacing:0.4px; }
+    .nav-link{ color: rgba(255,255,255,0.95) !important; font-weight:600; }
+    .nav-link:hover { color: var(--accent) !important; }
+
+    /* Header */
+    header.hero {
+      background-image: url('https://images.unsplash.com/photo-1604908177522-4f6c7f6b5b3a?auto=format&fit=crop&w=1950&q=80');
+      background-size: cover; background-position: center;
+      color: #fff; position: relative; padding: 120px 0;
+    }
+    header.hero::after{
+      content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+    }
+    header .container { position: relative; z-index:2; }
+    header h1 { font-size: 2.8rem; font-weight:800; text-shadow: 0 6px 18px rgba(0,0,0,0.45); }
+    header p.lead { font-size:1.05rem; opacity:0.95; }
+
+    /* Section titles */
+    .section-title { color: var(--dark); font-weight:800; letter-spacing:0.6px; margin-bottom:10px; }
+    .section-sub { color:#555; margin-bottom:24px; }
+
+    /* Product cards */
+    .card-product { border-radius:14px; overflow:hidden; transition: transform .28s, box-shadow .28s; border:0; }
+    .card-product:hover{ transform: translateY(-8px); box-shadow: 0 14px 30px rgba(2,48,45,0.12); }
+    .card-product .img-wrap { height:160px; overflow:hidden; }
+    .card-product img { width:100%; height:160px; object-fit:cover; display:block; }
+
+    /* badges and price */
+    .price { font-weight:700; color:var(--dark); font-size:1.05rem; }
+    .badge-cat { background: rgba(0,0,0,0.06); color: #222; font-weight:700; border-radius: 8px; padding:4px 8px; font-size:0.8rem; }
+
+    /* footer */
+    footer { background: var(--dark); color: #fff; padding:24px 0; margin-top:40px; }
+
+    /* Floating WhatsApp */
+    .whatsapp-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 1200;
+    }
+    .chatbot-float {
+      position: fixed; right: 20px; bottom: 90px; z-index: 1199;
+    }
+
+    /* Chat UI */
+    .chat-window { width: 320px; max-width: 92vw; }
+    .chat-messages { max-height: 360px; overflow:auto; padding: 12px; background: #f8f9fa; border-radius: 12px; }
+    .msg { display:block; margin:8px 0; padding:8px 12px; border-radius:12px; max-width:80%; }
+    .msg.user { background: linear-gradient(90deg,#d1fff4,#bcefe6); margin-left:auto; text-align:right; }
+    .msg.bot { background: #fff; border:1px solid #eee; }
+
+    @media (max-width:576px){
+      header h1{ font-size:2rem; }
+      .card-product .img-wrap { height:140px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio"><i class="bi bi-shop me-2"></i>Tienda Tati</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nosotros">Quiénes somos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="#acerca">Acerca</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="inicio" class="hero">
+    <div class="container text-center text-white">
+      <h1 data-aos="zoom-in">Tienda Tati</h1>
+      <p class="lead" data-aos="fade-up">Lo que necesitas, cuando lo necesitas — Av. 6 de agosto Plaza Sucre, Copacabana</p>
+      <div class="d-flex justify-content-center mt-4" data-aos="fade-up" data-aos-delay="120">
+        <a href="#productos" class="btn btn-light btn-lg me-3">Ver productos</a>
+        <a href="#contacto" class="btn btn-outline-light btn-lg">Contáctanos</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="section-title" data-aos="fade-up">Quiénes somos</h2>
+        <p class="section-sub" data-aos="fade-up" data-aos-delay="80">Tienda Tati ofrece una amplia variedad de productos: dulces, snacks, bebidas, diferentes islas,  recargas y más. Tambien tienda tati cuanta con muchos convenios para ofrecer una mejor experiencia al clinete. Comprometidos con la atención rápida y cercana a la comunidad.</p>
+      </div>
+
+      <div class="row align-items-center">
+        <div class="col-md-6" data-aos="fade-right">
+          <img src="tati.jpeg" class="img-fluid rounded-4 shadow" alt="Tienda Tati">
+        </div>
+        <div class="col-md-6" data-aos="fade-left">
+          <h5>Ubicación</h5>
+          <p>Av. 6 de agosto-Plaza Sucre de Copacabana en google maps nos encontramos como (tienda tati). Atención personalizada, productos actualizados y recargas al instante.</p>
+          <h5>Servicios</h5>
+          <ul>
+            <li>Ventas de dulces, snacks y bebidas etc.</li>
+            <li>Recargas y venta de tarjetas (Entel, Tigo)</li>
+            <li> Compra y benta de monedas/Cambio de monedas</li>
+            <li>Productos de higiene y bebidas energéticas/alcohólicas</li>
+            <li>Venta a la isla del sol de la luna e islas flotantes </li>
+          </ul>
+          <a class="btn btn-success mt-2" href="#productos">Ir al catálogo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section id="productos" class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="section-title" data-aos="fade-up">Nuestros productos</h2>
+        <p class="section-sub" data-aos="fade-up" data-aos-delay="80">Explora las categorías y encuentra lo que necesitas.</p>
+      </div>
+
+      <!-- filtros -->
+      <div class="d-flex justify-content-center mb-4" data-aos="fade-up">
+        <div class="btn-group" role="group" aria-label="Filtros">
+          <button class="btn btn-outline-secondary active btn-sm filter-btn" data-cat="all">Todos</button>
+          <button class="btn btn-outline-secondary btn-sm filter-btn" data-cat="dulces">Dulces</button>
+          <button class="btn btn-outline-secondary btn-sm filter-btn" data-cat="snacks">Snacks</button>
+          <button class="btn btn-outline-secondary btn-sm filter-btn" data-cat="bebidas">Bebidas</button>
+          <button class="btn btn-outline-secondary btn-sm filter-btn" data-cat="recargas">Recargas</button>
+          <button class="btn btn-outline-secondary btn-sm filter-btn" data-cat="higiene">Higiene</button>
+          <button class="btn btn-outline-secondary active btn-sm filter-btn" data-cat="all">Islas</button>
+        </div>
+      </div>
+<!--dulces--> 
+      <div class="row g-4" id="product-grid">
+        <!-- Product item (clonar / editar) -->
+        <!-- Dulces -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="dulces" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="dulces.jpg" alt="Dulces"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Dulces</span></div>
+              <h5 class="card-title">Mix de Dulces</h5>
+              <p class="mb-2 text-muted">Diferentes golosinas por paquete.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">TODO PRECIO</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Mix de Dulces" data-price="TODO PRECIO">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Snacks -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="snacks" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="snaks.jpg" alt="Snacks"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Snacks</span></div>
+              <h5 class="card-title">Papas Crujientes</h5>
+              <p class="mb-2 text-muted">Sabor clásico - bolsa 80g.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">TODO PRECIO</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Papas Crujientes" data-price="TODO PRECIO">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Refrescos -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="bebidas" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="Refrescos.jpg" alt="Refresco"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Refrescos</span></div>
+              <h5 class="card-title">Refresco 500ml/ 2 litros</h5>
+              <p class="mb-2 text-muted">Variedad de sabores.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">mas precios</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Refresco 500ml/ 2 litros" data-price="mas precios">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Helado -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="bebidas" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="helados.jpg" alt="Helado"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Helado</span></div>
+              <h5 class="card-title">Helados delisia</h5>
+              <p class="mb-2 text-muted">Sabores surtidos.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">De todo precio</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Helados delisia" data-price="de todo precio">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recargas -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="recargas" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="recargas.jpg" alt="Recargas"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Recargas</span></div>
+              <h5 class="card-title">Recarga de MB</h5>
+              <p class="mb-2 text-muted">Entel / Tigo - venta inmediata.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">De todo </span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Recarga MB" data-price="De todo">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjetas -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="recargas" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="tigo.jpg" alt="Tarjetas"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Tarjetas</span></div>
+              <h5 class="card-title">Tarjeta Entel / Tigo</h5>
+              <p class="mb-2 text-muted">Venta de tarjetas telefónicas.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">Bs. 10</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Tarjeta Entel/Tigo" data-price="10">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+  <!-- Islas -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="bebidas" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="isla.jpg" alt="Energetica"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Islas</span></div>
+              <h5 class="card-title">Sol, luna y flotantes </h5>
+              <p class="mb-2 text-muted">Atractivos</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">Bs. 60</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Isla del sol y de la luna" data-price="60">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Cambio de monedas -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="servicios" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="cambio.jpg" alt="Cambio"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Servicio</span></div>
+              <h5 class="card-title">Cambio de Moneda</h5>
+              <p class="mb-2 text-muted">Compra / venta / cambio de moneda</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">Tasa vigente</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Cambio de Monedas quiero de():" data-price="segun este el cambio">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Higiene -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="higiene" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="higene.jpg" alt="Higiene"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Higiene</span></div>
+              <h5 class="card-title">Productos de Higiene</h5>
+              <p class="mb-2 text-muted">Jabón, pasta dental y más.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">Todo precio</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Productos de Higiene" data-price="todo precio">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Energéticas -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="bebidas" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="Energetica.jpg" alt="Energetica"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Energéticas</span></div>
+              <h5 class="card-title">Bebida Energética</h5>
+              <p class="mb-2 text-muted">Ideal para recargar energía.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">TODO PRECIO</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Bebida Energética" data-price="TODO PRECIO">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+  <!-- Galletas -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="Galletas" data-aos="zoom-in">
+          <div class="card card-product">
+          <div class="img-wrap"><img src="ivan.png" alt="Energetica"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Galletas</span></div>
+              <h5 class="card-title">De todos los sobores y marcas</h5>
+              <p class="mb-2 text-muted">Atractivos</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">todo precio</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Galletas" data-price="todo precio ">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Alcohólicas (mostrar con responsabilidad) -->
+        <div class="col-sm-6 col-md-4 col-lg-3 product-item" data-cat="bebidas" data-aos="zoom-in">
+          <div class="card card-product">
+            <div class="img-wrap"><img src="alcol.jpg" alt="Bebida Alcoholica"></div>
+            <div class="card-body text-center">
+              <div class="mb-2"><span class="badge-cat">Bebidas</span></div>
+              <h5 class="card-title">Bebidas Alcohólicas</h5>
+              <p class="mb-2 text-muted">Venta responsable (mayores de edad).</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="price">TODO PRECIO</span>
+                <button class="btn btn-sm btn-primary btn-add" data-name="Bebidas Alcohólicas" data-price="TODO PRECIO">Pedir</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- /row -->
+    </div>
+  </section>
+   
+
+  <!-- CONTACTO -->
+<section id="contacto" class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-3">
+      <h2 class="section-title" data-aos="fade-up">Contacto</h2>
+      <p class="section-sub" data-aos="fade-up" data-aos-delay="80">Preguntas, pedidos o recargas — escríbenos</p>
+    </div>
+
+    <div class="row gy-4">
+      <div class="col-md-6" data-aos="fade-right">
+        <h5>Información</h5>
+        <p>📍 Av. 6 de agosto-Plaza Sucre, Copacabana — La Paz<br>📞 71284817 (Entel)<br>📧 tienda.tati@gmail.com</p>
+        <p>Horario: Lun-Dom 08:00 - 22:00</p>
+        <p> En gogle maps como "Tienda TATI"</p>
+        <h6>Enlace rápido</h6>
+        <p>
+          </a>
+          <a class="btn btn-success btn-sm" href="https://wa.me/59171284817" target="_blank">
+            <i class="bi bi-whatsapp"></i> WhatsApp
+          </a>
+          <a class="btn btn-outline-primary btn-sm" href="#productos">
+            <i class="bi bi-basket3"></i> Ver catálogo
+          </a>
+        </p>
+      </div>
+
+
+          <!-- Google Forms: reemplaza ACTION por el link de tu Google Form si deseas -->
+          <form id="contactForm" action="#" method="POST" onsubmit="handleContactSubmit(event)">
+            <div class="mb-2">
+              <label class="form-label">Nombre</label>
+              <input class="form-control" name="name" id="cname" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Teléfono / WhatsApp</label>
+              <input class="form-control" name="phone" id="cphone">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Mensaje</label>
+              <textarea class="form-control" name="message" id="cmsg" rows="4" required></textarea>
+            </div>
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+              <button class="btn btn-outline-secondary" type="reset">Limpiar</button>
+            </div>
+            <div id="contactFeedback" class="mt-3" style="display:none;"></div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACERCA -->
+  <section id="acerca" class="py-5">
+    <div class="container">
+      <div class="text-center mb-3">
+        <h2 class="section-title" data-aos="fade-up">Acerca del proyecto</h2>
+        <p class="section-sub" data-aos="fade-up" data-aos-delay="80">Proyecto: Página web de productos para Tienda Tati — Presentado por Iván Freddy Quispe Huayhua</p>
+      </div>
+
+      <div class="row">
+        <div class="col-md-8 mx-auto" data-aos="fade-up">
+          <p>Este sitio fue desarrollado para mejorar la presencia digital de Tienda Tati, facilitar el acceso a productos y servicios, y mejorar la comunicación con clientes en Av. 6 de agosto-Plaza Sucre, Copacabana. El proyecto utiliza tecnologías web modernas y un diseño responsivo, pensado para ser mantenido fácilmente por el administrador.</p>
+          <ul>
+            <li>Tech: HTML, CSS, JavaScript, Bootstrap, AOS</li>
+            <li>Funcionalidades: catálogo, contacto, chatbot simple y botón de WhatsApp</li>
+            <li>Objetivo: aumentar la visibilidad digital y facilitar pedidos y recargas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container text-center">
+      <p class="mb-0">© 2025 Tienda Tati — Av. 6 de agosto- Plaza Sucre, Copacabana. Diseño y desarrollo: Iván Freddy Quispe Huayhua</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING BUTTONS -->
+  <div class="chatbot-float">
+    <button class="btn btn-light shadow-lg" id="openChatBtn" title="Abrir chat">
+      <i class="bi bi-chat-dots-fill" style="color:var(--brand-1);font-size:20px"></i>
+    </button>
+  </div>
+
+  <div class="whatsapp-float">
+    <a class="btn btn-success shadow-lg" href="https://wa.me/59171284817" target="_blank" title="WhatsApp">
+      <i class="bi bi-whatsapp" style="font-size:20px"></i>
+    </a>
+  </div>
+
+  <!-- Chat Modal (simple) -->
+  <div class="modal fade" id="chatModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-end">
+      <div class="modal-content chat-window">
+        <div class="modal-header">
+          <h5 class="modal-title">Chat Tienda Tati</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">¡Hola! 👋 Soy el asistente de Tienda Tati. ¿En qué puedo ayudarte? Puedes escribir: "productos", "horario", "recargas", "ubicación".</div>
+          </div>
+          <div class="mt-2 d-flex gap-2">
+            <input id="chatInput" class="form-control" placeholder="Escribe tu pregunta...">
+            <button id="sendChat" class="btn btn-primary">Enviar</button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <small class="text-muted">Respuestas automatizadas</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ duration: 800, once: true });
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.product-item').forEach(it=>{
+          if(cat==='all' || it.dataset.cat===cat) it.style.display='';
+          else it.style.display='none';
+        });
+      });
+    });
+
+    // Simple "Pedir" button handler: opens WhatsApp prefilled with order
+    document.querySelectorAll('.btn-add').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const name = b.dataset.name;
+        const price = b.dataset.price;
+        const text = encodeURIComponent(`Hola, quiero ordenar: *${name}* (precio: ${price}). Mi nombre es: `);
+        // Reemplaza el número si lo deseas
+        window.open(`https://wa.me/59171234567?text=${text}`, '_blank');
+      });
+    });
+
+    // Chatbot simple
+    const chatModal = new bootstrap.Modal(document.getElementById('chatModal'));
+    document.getElementById('openChatBtn').addEventListener('click', ()=> chatModal.show());
+    function appendChat(message, who='bot'){
+      const wrap = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'msg ' + (who==='user'?'user':'bot');
+      div.textContent = message;
+      wrap.appendChild(div);
+      wrap.scrollTop = wrap.scrollHeight;
+    }
+    document.getElementById('sendChat').addEventListener('click', ()=>{
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if(!text) return;
+      appendChat(text,'user');
+      input.value='';
+      // simple rules
+      const t = text.toLowerCase();
+      setTimeout(()=>{
+        if(t.includes('producto') || t.includes('productos') || t.includes('catalogo')) appendChat('Tenemos dulces, snacks, refrescos, helados, recargas, tarjetas, cambio de monedas,  boletos dee islas, higiene y bebidas energéticas/alcohólicas.');
+        else if(t.includes('recarga')||t.includes('recargas')) appendChat('Realizamos recargas Entel y Tigo al instante. Indícanos el monto y el número.');
+        else if(t.includes('horario')||t.includes('horarios')) appendChat('Nuestro horario es Lun-Dom 08:30 - 20:00.');
+        else if(t.includes('ubic') || t.includes('direc') || t.includes('plaza')) appendChat('Estamos en Av. 6 de agosto-Plaza Sucre, Copacabana — La Paz. Te enviamos ubicación por WhatsApp si lo deseas.');
+        else if(t.includes('precio') || t.includes('costo')) appendChat('Los precios varían por producto; puedes ver el catálogo en la sección "Productos" o pedir por WhatsApp.');
+        else appendChat('Disculpa, no entendí. Puedes escribir "productos", "recargas", "horario" o "ubicación".');
+      },600);
+    });
+
+    // Contact form (simulado / Google Forms switch)
+    function handleContactSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value;
+      const phone = document.getElementById('cphone').value||'';
+      const msg = document.getElementById('cmsg').value;
+      const feedback = document.getElementById('contactFeedback');
+      feedback.style.display='block';
+      feedback.className='alert alert-info';
+      feedback.innerHTML = 'Enviando mensaje...';
+      // Simulate sending (or integrate Google Forms / EmailJS here)
+      setTimeout(()=> {
+        feedback.className='alert alert-success';
+        feedback.innerHTML = 'Mensaje enviado correctamente. Te responderemos pronto. ✨';
+        document.getElementById('contactForm').reset();
+      }, 900);
+    }
+
+    // Optional: smooth scroll for anchor links
+    document.querySelectorAll('a.nav-link[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  </script>
+</body>
+</html>
